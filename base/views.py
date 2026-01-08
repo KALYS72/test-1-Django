@@ -8,7 +8,7 @@ from .models import Todo
 def getData(request):
     todos = Todo.objects.all().order_by('-created_at')
     serializer = TodoSerializer(todos, many=True)
-    return Response(serializer.data)
+    return Response(serializer.data, status=status.HTTP_200_OK)
 
 @api_view(['POST'])
 def addItem(request):
